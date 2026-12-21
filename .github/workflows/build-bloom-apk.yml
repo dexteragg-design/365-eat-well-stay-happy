@@ -45,7 +45,7 @@ jobs:
       - name: Configure live website updates
         working-directory: bloom
         run: |
-          node -e "const fs=require('fs'); const p='capacitor.config.json'; const c=JSON.parse(fs.readFileSync(p,'utf8')); c.server={...(c.server||{}),url:'https://365-eat-well-stay-happy.vercel.app',cleartext:false,androidScheme:'https'}; fs.writeFileSync(p,JSON.stringify(c,null,2)+'\n')"
+          node -e "const fs=require('fs'); const p='capacitor.config.json'; const c=JSON.parse(fs.readFileSync(p,'utf8').replace(/^\\uFEFF/,'')); c.server={...(c.server||{}),url:'https://365-eat-well-stay-happy.vercel.app',cleartext:false,androidScheme:'https'}; fs.writeFileSync(p,JSON.stringify(c,null,2)+'\n')"
 
       - name: Install dependencies and sync Android
         working-directory: bloom
