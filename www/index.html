@@ -61,7 +61,11 @@ const names=['Breakfast','Mid-morning','Lunch','Evening snack','Dinner'],juices=
 $('todayDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
 
 function showDailyFeature(data){
- if(!data || data.kind!=='scratch') return; const seenKey='bloom_scratch_shown_'+session.user.id+'_'+data.log_date; if(sessionStorage.getItem(seenKey)==='1') return; sessionStorage.setItem(seenKey,'1');
+ if(!data || data.kind!=='scratch') return;
+ const mealKey=String(data.meal_name||'meal').trim().toLowerCase().replace(/[^a-z0-9]+/g,'_');
+ const seenKey='bloom_scratch_shown_'+session.user.id+'_'+data.log_date+'_'+mealKey;
+ if(sessionStorage.getItem(seenKey)==='1') return;
+ sessionStorage.setItem(seenKey,'1');
  const msg=$('scratchMessage'), cover=$('scratchCover');
  msg.textContent=data.message || 'You are doing beautifully. Keep blooming! 🌸';
  const palettes=['linear-gradient(135deg,#f7aeca,#d9c7ff,#ffe7a8)','linear-gradient(135deg,#c7eee8,#f7c9dc,#d9d8ff)','linear-gradient(135deg,#ffd6b5,#f7c8df,#d4e3ff)'];
