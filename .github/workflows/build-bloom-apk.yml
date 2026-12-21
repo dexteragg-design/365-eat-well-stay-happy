@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/build-bloom-apk.yml'
       - 'Bloom-project.zip'
+      - 'www/**'
 
 permissions:
   contents: write
@@ -43,16 +44,16 @@ jobs:
           if [ -d extracted/bloom ]; then cp -a extracted/bloom/. bloom/; else cp -a extracted/. bloom/; fi
 
 
-      - name: Publish recovered website source to repository root
+      - name: Sync website source into Android build
         run: |
           mkdir -p www
-          cp -a bloom/www/. www/
-          cp bloom/vercel.json ./vercel.json
+          if [ ! -f www/index.html ]; then cp -a bloom/www/. www/; fi
+          cp -a www/. bloom/www/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add www vercel.json
+          git add www
           if ! git diff --cached --quiet; then
-            git commit -m "fix: publish Bloom website source for Vercel"
+            git commit -m "chore: sync Bloom website source"
             git push origin HEAD:main
           fi
 
