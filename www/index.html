@@ -69,7 +69,6 @@ function showDailyFeature(data){
  const modal=$('scratchModal'),msg=$('scratchMessage'),cover=$('scratchCover');
  if(!modal||!msg||!cover){$('status0').textContent='Meal saved, but scratch card display is unavailable.';return}
  try{sessionStorage.setItem(seenKey,'1')}catch(e){}
- const msg=$('scratchMessage'), cover=$('scratchCover');
  msg.textContent=feature.message || 'You are doing beautifully. Keep blooming! 🌸';
  const palettes=['linear-gradient(135deg,#f7aeca,#d9c7ff,#ffe7a8)','linear-gradient(135deg,#c7eee8,#f7c9dc,#d9d8ff)','linear-gradient(135deg,#ffd6b5,#f7c8df,#d4e3ff)'];
  cover.innerHTML='✨ Scratch here to reveal ✨';
