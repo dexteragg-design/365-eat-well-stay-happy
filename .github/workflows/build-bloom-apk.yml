@@ -44,8 +44,7 @@ jobs:
 
       - name: Package extracted source for Vercel repair
         run: |
-          zip -qr Bloom-extracted-source.zip bloom \\
-            -x 'bloom/.env*' 'bloom/**/.env*' 'bloom/**/node_modules/*' 'bloom/**/.git/*' 'bloom/**/.gradle/*' 'bloom/**/build/*'
+          zip -qr Bloom-extracted-source.zip bloom -x 'bloom/.env*' 'bloom/**/.env*' 'bloom/**/node_modules/*' 'bloom/**/.git/*' 'bloom/**/.gradle/*' 'bloom/**/build/*'
 
       - name: Upload extracted source
         uses: actions/upload-artifact@v4
