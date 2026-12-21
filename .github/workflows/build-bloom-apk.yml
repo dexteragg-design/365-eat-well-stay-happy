@@ -45,13 +45,14 @@ jobs:
       - name: Configure live website updates
         working-directory: bloom
         run: |
-          node -e "const fs=require('fs'); const p='capacitor.config.json'; const c=JSON.parse(fs.readFileSync(p,'utf8').replace(/^\\uFEFF/,'')); c.server={...(c.server||{}),url:'https://365-eat-well-stay-happy.vercel.app',cleartext:false,androidScheme:'https'}; fs.writeFileSync(p,JSON.stringify(c,null,2)+'\n')"
+          node -e "const fs=require('fs'); const p='capacitor.config.json'; const c=JSON.parse(fs.readFileSync(p,'utf8').replace(/^\\uFEFF/,'')); c.server={...(c.server||{}),url:'https://365-eat-well-stay-happy.vercel.app',cleartext:false,androidScheme:'https'}; fs.writeFileSync(p,JSON.stringify(c,null,2)+'\\n')"
 
       - name: Install dependencies and sync Android
         working-directory: bloom
         run: |
           npm ci
           npm run android:sync
+          node -e "const fs=require('fs'); const p='android/app/src/main/assets/capacitor.config.json'; const c=JSON.parse(fs.readFileSync(p,'utf8').replace(/^\\uFEFF/,'')); c.server={...(c.server||{}),url:'https://365-eat-well-stay-happy.vercel.app',cleartext:false,androidScheme:'https'}; fs.writeFileSync(p,JSON.stringify(c,null,2)+'\\n'); const v=JSON.parse(fs.readFileSync(p,'utf8')); if(v.server.url!=='https://365-eat-well-stay-happy.vercel.app') throw new Error('Live URL missing from Android runtime config'); console.log('Verified Android runtime URL:',v.server.url)"
 
       - name: Run project tests
         working-directory: bloom
@@ -62,6 +63,12 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
+
+      - name: Verify APK runtime config
+        working-directory: bloom
+        run: |
+          unzip -p android/app/build/outputs/apk/debug/app-debug.apk assets/capacitor.config.json > /tmp/apk-capacitor-config.json
+          node -e "const c=JSON.parse(require('fs').readFileSync('/tmp/apk-capacitor-config.json','utf8')); if(c.server?.url!=='https://365-eat-well-stay-happy.vercel.app') throw new Error('APK does not contain the live website URL'); console.log('APK runtime URL verified:',c.server.url)"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
