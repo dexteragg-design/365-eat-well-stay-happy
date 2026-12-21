@@ -27,8 +27,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: npm
-          cache-dependency-path: bloom/package-lock.json
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
@@ -42,13 +40,17 @@ jobs:
       - name: Configure live website updates
         working-directory: bloom
         run: |
-          node -e "const fs=require('fs'); const p='capacitor.config.json'; const c=JSON.parse(fs.readFileSync(p,'utf8')); c.server={...(c.server||{}),url:'https://365-eat-well-stay-happy.vercel.app',cleartext:false,androidScheme:'https'}; fs.writeFileSync(p,JSON.stringify(c,null,2)+'\\n')"
+          node -e "const fs=require('fs'); const p='capacitor.config.json'; const c=JSON.parse(fs.readFileSync(p,'utf8')); c.server={...(c.server||{}),url:'https://365-eat-well-stay-happy.vercel.app',cleartext:false,androidScheme:'https'}; fs.writeFileSync(p,JSON.stringify(c,null,2)+'\n')"
 
       - name: Install dependencies and sync Android
         working-directory: bloom
         run: |
           npm ci
           npm run android:sync
+
+      - name: Run project tests
+        working-directory: bloom
+        run: npm test
 
       - name: Build debug APK
         working-directory: bloom/android
